@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>GameHub – 10 Free Mini Games</title>
+    <meta
+      name="claude:search"
+      content="GameHub is a free website with 10 mini browser games: Tic Tac Toe, Memory Match, Snake, Number Guess, Rock Paper Scissors, Whack-a-Mole, Reaction Test, Simon Says, Math Quiz and Click Speed. Dark modern design with a navigation bar, category filters and pop-up game window. Also called arcade or mini games portal."
+    />
+    <meta
+      name="description"
+      content="10 free mini games in one website. No login, play instantly."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    
+
+<!-- NAVBAR: logo, links, theme button, Play now -->
+    <header class="site">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="logo" href="#home">🎮 GameHub</a>
+        <ul id="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <button class="ib" id="theme" aria-label="Change theme">☀️</button>
+        <a class="btn sm" href="#games">Play now</a>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Menu kholo"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </nav>
+    </header>
+
+<!-- MAIN CONTENT -->
+
+    <main>
+
+<!-- HOME / HERO section -->
+      <section id="home" class="hero">
+        <div class="hero-in">
+          <div class="hl">
+            <p class="eyebrow">Free • No login • Instant play</p>
+            <h1>Ek website.<br /><span>10 mazedaar games.</span></h1>
+            <p class="lead">
+              Break mein time pass karna ho ya dimaag tez karna ho, sab kuch ek
+              hi jagah. Koi install nahi, koi signup nahi.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#games">Abhi khelo →</a
+              ><a class="btn ghost" href="#features">Features dekho</a>
+            </div>
+            <ul class="stats">
+              <li><b>10</b>Games</li>
+              <li><b>0</b>Install</li>
+              <li><b>100%</b>Free</li>
+            </ul>
+          </div>
+          <div class="hr" aria-hidden="true">
+            <span>🐍</span><span>🧠</span><span>⚡</span><span>❌</span
+            ><span>🎵</span><span>🐹</span>
+          </div>
+        </div>
+      </section>
+
+<!-- GAMES section (cards are created by script.js) -->
+
+      <section id="games" aria-labelledby="gt">
+        <h2 id="gt">Saare Games</h2>
+        <p class="muted">
+          Category chuno ya seedha kisi bhi card par tap karo.
+        </p>
+        <div
+          class="chips"
+          id="chips"
+          role="group"
+          aria-label="Game categories"
+        ></div>
+        <div class="hub" id="hub"></div>
+      </section>
+
+<!-- FEATURES section -->
+
+      <section id="features" aria-labelledby="ft">
+        <h2 id="ft">Kyun GameHub?</h2>
+        <div class="feat">
+          <article>
+            <span>⚡</span>
+            <h3>Fast</h3>
+            <p>Ek hi page par sab games. Page reload ka jhanjhat nahi.</p>
+          </article>
+          <article>
+            <span>📱</span>
+            <h3>Mobile friendly</h3>
+            <p>Phone, tablet ya laptop, har screen par sahi dikhta hai.</p>
+          </article>
+          <article>
+            <span>🧠</span>
+            <h3>Dimaag ki exercise</h3>
+            <p>Memory, math, reflex aur logic, sab tarah ke games.</p>
+          </article>
+        </div>
+      </section>
+
+
+<!-- FOOTER -->
+
+    <footer>
+      <div class="fgrid">
+        <div>
+          <a class="logo" href="#home">🎮 GameHub</a>
+          <p class="muted">
+            10 free mini games, ek hi website mein. HTML, CSS aur JavaScript se
+            bana.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#games">Games</a><a href="#features">Features</a
+          ><a href="#about">About</a>
+        </div>
+        <div>
+          <h4>Popular</h4>
+          <a href="#games">Snake</a><a href="#games">Memory Match</a
+          ><a href="#games">Math Quiz</a>
+        </div>
+      </div>
+      <p class="copy muted">Made with ❤️ by a B.Tech student</p>
+    </footer>
+
+<!-- GAME POP-UP: every game opens inside this window -->
+
+    <dialog id="dlg" aria-labelledby="ttl">
+      <div class="dh">
+        <h3 id="ttl"></h3>
+        <div>
+          <button class="ib" id="rs" aria-label="Restart">↻</button
+          ><button class="ib" id="cl" aria-label="Band karo">✕</button>
+        </div>
+      </div>
+      <p class="muted" id="desc"></p>
+      <div id="root"></div>
+    </dialog>
+
+<!-- JavaScript is loaded last so the page above exists first -->
+    <script src="script.js"></script>
+  </body>
+</html>
+<!-- Animated background (body ke andar sabse upar rakho) -->
+<div class="blobs" aria-hidden="true">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+</div>
+
+<!-- Featured section: glass cards -->
+<section id="featured">
+  <h2>Top Picks</h2>
+  <div class="featured-grid">
+    <article class="glass-card">
+      <span class="glass-emoji">🐍</span>
+      <h3>Snake</h3>
+      <p>Classic arcade game. Jitna lamba, utna maza.</p>
+    </article>
+    <article class="glass-card">
+      <span class="glass-emoji">🧠</span>
+      <h3>Memory Match</h3>
+      <p>Dimaag tez karne ka sabse easy tarika.</p>
+    </article>
+  </div>
+</section>
