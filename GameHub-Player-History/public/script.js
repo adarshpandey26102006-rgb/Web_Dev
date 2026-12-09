@@ -21,6 +21,16 @@ function byId(id) {
   return document.getElementById(id);
 }
 
+// Save this signed-in user's completed game result to the local backend.
+function saveGameResult(gameName, score, won) {
+  fetch("/api/history", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ gameName, score, won }),
+  }).catch((error) => console.error("Could not save game result:", error));
+}
+
 // Random whole number from 0 to (max - 1)
 function randomInt(max) {
   return Math.floor(Math.random() * max);
@@ -85,7 +95,10 @@ function startTicTacToe(box) {
   }
 
   function finish(message) {
+    if (gameOver) return;
     gameOver = true;
+    const playerWon = hasWon("X");
+    saveGameResult("Tic Tac Toe", playerWon ? 1 : 0, playerWon);
     statusText.textContent = message;
     drawBoard();
   }
@@ -152,6 +165,7 @@ function startMemory(box) {
         flippedCards = [];
         if (pairsFound === 8) {
           statusText.textContent = "You won in " + moves + " moves! 🎉";
+          saveGameResult("Memory Match", pairsFound, true);
         }
       } else {
         locked = true;
@@ -240,6 +254,7 @@ function startSnake(box) {
     if (snake.some(([x, y]) => x === head[0] && y === head[1])) {
       dead = true;
       statusText.textContent = "Game over! Score: " + score;
+      saveGameResult("Snake", score, false);
       return;
     }
 
@@ -275,6 +290,7 @@ function startGuess(box) {
     tries++;
     if (guess === secret) {
       statusText.textContent = `Correct! Solved in ${tries} tries 🎉`;
+      saveGameResult("Number Guess", tries, true);
     } else {
       const hint = guess < secret ? "Higher ⬆️" : "Lower ⬇️";
       statusText.textContent = `${hint} (try ${tries})`;
@@ -310,6 +326,7 @@ function startRockPaperScissors(box) {
         }
         resultText.textContent = `${choice} vs ${choices[computerIndex]}: ${result}`;
         scoreText.textContent = `You ${wins} - ${losses} Computer`;
+        saveGameResult("Rock Paper Scissors", result === "You win!" ? 1 : 0, result === "You win!");
       }),
     );
   });
@@ -365,6 +382,7 @@ function startWhackAMole(box) {
       if (timeLeft === 0) {
         holes.forEach((hole) => (hole.textContent = ""));
         statusText.textContent = "Time up! Score: " + score;
+        saveGameResult("Whack-a-Mole", score, false);
       }
     },
     1000,
@@ -406,7 +424,9 @@ function startReactionTest(box) {
     } else {
       state = "idle";
       button.style.background = "";
-      button.textContent = Date.now() - startTime + " ms ⚡ Try again?";
+      const reactionMs = Date.now() - startTime;
+      button.textContent = reactionMs + " ms ⚡ Try again?";
+      saveGameResult("Reaction Test", reactionMs, false);
     }
   };
 }
@@ -429,6 +449,7 @@ function startSimon(box) {
       if (pattern[position] !== index) {
         statusText.textContent = "Wrong! You reached level " + pattern.length;
         busy = true;
+        saveGameResult("Simon Says", Math.max(0, pattern.length - 1), false);
         return;
       }
       position++;
@@ -519,6 +540,7 @@ function startMathQuiz(box) {
       if (timeLeft === 0) {
         question.textContent = "Time up! Score: " + score;
         input.disabled = true;
+        saveGameResult("Math Quiz", score, false);
       }
     },
     1000,
@@ -552,6 +574,7 @@ function startClickSpeed(box) {
           statusText.textContent = "Time: " + timeLeft;
           if (timeLeft === 0) {
             statusText.textContent = `Time up! ${clicks} clicks (${clicks / 10}/sec)`;
+            saveGameResult("Click Speed", clicks, false);
           }
         },
         1000,

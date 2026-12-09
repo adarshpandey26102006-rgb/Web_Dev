@@ -13,7 +13,7 @@
     />
     <meta
       name="description"
-      content="10 free mini games in one website. No login, play instantly."
+      content="10 free mini games in one website. Login to play your favourite mini games."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,8 +35,10 @@
           <li><a href="#games">Games</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="/history">My History</a></li>
         </ul>
-        <button class="ib" id="theme" aria-label="Change theme">☀️</button>
+        <div class="auth-actions"><span id="userBadge" class="user-badge" hidden></span><button class="btn ghost sm" id="logoutBtn" type="button">Logout</button></div>
+<button class="ib" id="theme" aria-label="Change theme">☀️</button>
         <a class="btn sm" href="#games">Play now</a>
         <button
           class="burger"
@@ -57,11 +59,11 @@
       <section id="home" class="hero">
         <div class="hero-in">
           <div class="hl">
-            <p class="eyebrow">Free • No login • Instant play</p>
+            <p class="eyebrow">Welcome • Logged in • Ready to play</p>
             <h1>Ek website.<br /><span>10 mazedaar games.</span></h1>
             <p class="lead">
               Break mein time pass karna ho ya dimaag tez karna ho, sab kuch ek
-              hi jagah. Koi install nahi, koi signup nahi.
+              hi jagah. Login karke apne favourite games ka maza lo.
             </p>
             <div class="cta">
               <a class="btn" href="#games">Abhi khelo →</a
@@ -161,27 +163,17 @@
 
 <!-- JavaScript is loaded last so the page above exists first -->
     <script src="script.js"></script>
+<div class="blobs" aria-hidden="true">
+      <span class="blob blob-1"></span><span class="blob blob-2"></span>
+    </div>
+    <section id="featured">
+      <h2>Top Picks</h2>
+      <div class="featured-grid">
+        <article class="glass-card"><span class="glass-emoji">🐍</span><h3>Snake</h3><p>Classic arcade game. Jitna lamba, utna maza.</p></article>
+        <article class="glass-card"><span class="glass-emoji">🧠</span><h3>Memory Match</h3><p>Dimaag tez karne ka sabse easy tarika.</p></article>
+      </div>
+    </section>
+
+    <script src="game-session.js"></script>
   </body>
 </html>
-<!-- Animated background (body ke andar sabse upar rakho) -->
-<div class="blobs" aria-hidden="true">
-  <span class="blob blob-1"></span>
-  <span class="blob blob-2"></span>
-</div>
-
-<!-- Featured section: glass cards -->
-<section id="featured">
-  <h2>Top Picks</h2>
-  <div class="featured-grid">
-    <article class="glass-card">
-      <span class="glass-emoji">🐍</span>
-      <h3>Snake</h3>
-      <p>Classic arcade game. Jitna lamba, utna maza.</p>
-    </article>
-    <article class="glass-card">
-      <span class="glass-emoji">🧠</span>
-      <h3>Memory Match</h3>
-      <p>Dimaag tez karne ka sabse easy tarika.</p>
-    </article>
-  </div>
-</section>

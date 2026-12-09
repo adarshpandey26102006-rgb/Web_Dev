@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameHub | Login or Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.auth-page { min-height:100vh; display:grid; place-items:center; padding:24px; }
+    .auth-shell { width:min(100%, 440px); }
+    .auth-brand { text-align:center; margin-bottom:22px; }
+    .auth-brand .logo { font-family:Outfit,sans-serif; font-size:2rem; font-weight:800; text-decoration:none; }
+    .auth-card { padding:30px; border:1px solid rgba(255,255,255,.12); border-radius:22px; background:rgba(20,25,40,.88); box-shadow:0 24px 80px rgba(0,0,0,.3); }
+    .auth-card h1 { margin:0 0 8px; font-family:Outfit,sans-serif; }
+    .auth-card .muted { margin:0 0 22px; }
+    .auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:22px; }
+    .auth-tab { padding:11px; border:1px solid rgba(255,255,255,.14); border-radius:10px; background:transparent; color:inherit; cursor:pointer; }
+    .auth-tab.active { background:var(--accent, #7568ff); border-color:transparent; color:white; }
+    #authForm { display:grid; gap:14px; }
+    #authForm label { display:grid; gap:7px; font-weight:600; }
+    #authForm input { width:100%; padding:13px 14px; border:1px solid rgba(255,255,255,.18); border-radius:10px; background:rgba(255,255,255,.06); color:inherit; font:inherit; }
+    #authForm input:focus { outline:2px solid var(--accent, #7568ff); outline-offset:1px; }
+    .auth-submit { width:100%; margin-top:4px; }
+    .auth-message { min-height:1.4em; margin:0; text-align:center; }
+    .auth-message.error { color:#ff8585; }
+    .auth-foot { text-align:center; margin-top:18px; font-size:.88rem; }
+  </style>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <div class="auth-brand"><a class="logo" href="/">🎮 GameHub</a></div>
+    <section class="auth-card">
+      <h1 id="authTitle">Welcome back!</h1>
+      <p class="muted" id="authSubtitle">Login to continue to your games.</p>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="showLogin">Login</button>
+        <button type="button" class="auth-tab" id="showSignup">Create account</button>
+      </div>
+      <form id="authForm">
+        <label id="nameLabel" hidden>Full name
+          <input id="authName" name="name" type="text" autocomplete="name" maxlength="60">
+        </label>
+        <label>Email
+          <input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+        </label>
+        <label>Password
+          <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+        </label>
+        <p class="auth-hint">Password must be at least 8 characters.</p>
+        <button class="btn auth-submit" id="authSubmit" type="submit">Login</button>
+        <p id="authMessage" class="auth-message" role="status"></p>
+      </form>
+    </section>
+    <p class="auth-foot muted">Create an account or login to enter GameHub.</p>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
